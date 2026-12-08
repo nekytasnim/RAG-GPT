@@ -1,6 +1,6 @@
 import tiktoken
 
-def count_num_tokens(text: str, model: str) -> int:
+def count_num_tokens(text: str) -> int:
   """
   Returns the number of tokens in the given text.
   Args:
@@ -11,5 +11,5 @@ def count_num_tokens(text: str, model: str) -> int:
     int: The numbers of tokens in the text.
   """
 
-  encoding = tiktoken.encoding_for_model(model)
+  encoding = tiktoken.get_encoding("o200k_harmony")
   return len(encoding.encode(text))

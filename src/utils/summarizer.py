@@ -1,6 +1,6 @@
 from langchain_community.document_loaders import PyPDFLoader
-from utilities import count_num_tokens
-from load_config import LoadConfig
+from utils.utilities import count_num_tokens
+from utils.load_config import LoadConfig
 
 APPCFG = LoadConfig()
 
@@ -53,7 +53,7 @@ class Summarizer:
         counter += 1
     else:
       full_summary += docs[0].page_content
-    print(f"Full summary token length: {count_num_tokens(full_summary, model=gpt_model)}")
+    print(f"Full summary token length: {count_num_tokens(full_summary)}")
     return Summarizer.get_llm_response(
       gpt_model=gpt_model,
       temperature=temperature,
