@@ -33,7 +33,7 @@ class R2Storage:
     if Path(file_path).suffix.lower() != ".pdf":
       raise ValueError("Only PDF files are supported.")
 
-    self.client.uplaod_file(
+    self.client.upload_file(
       Filename=file_path,
       Bucket=self.bucket_name,
       Key=object_key,
@@ -41,6 +41,17 @@ class R2Storage:
     )
 
     return object_key
+
+  def upload_files(self, file_paths: List[str], prefix: str="uploaded/") -> List[str]:
+    uploaded_keys = []
+
+    for file_path in file_paths:
+      file_name = Path(file_path).name
+      object_key = f"{prefix}_{file_name}"
+      uploaded_key = self.upload_file(file_path=file_path, object_key=object_key)
+      uploaded_keys.append(uploaded_key)
+
+    return uploaded_keys
 
   def download_file(self, object_key: str, destination_path: str) -> str:
     """Downlaod a file form R2 to a local path"""
