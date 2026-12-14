@@ -1,8 +1,9 @@
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 from utils.load_config import LoadConfig
 from serve import R2Storage
 from utils.prepare_vectordb import PrepareVectorDB
 from utils.summarizer import Summarizer
+from langchain_chroma import Chroma
 
 APPCFG = LoadConfig()
 
@@ -12,9 +13,11 @@ class UploadFile:
     files_dir: List[str],
     chatbot: List[dict],
     rag_with_dropdown: str
-  ) -> Tuple[str, List[dict]]:
+  ) -> Tuple[str, List[dict], Optional[Chroma]]:
     r2_storage = R2Storage()
     r2_storage.upload_files(file_paths=files_dir, prefix="uploaded/")
+
+    uploaded_vectordb = None
 
     if rag_with_dropdown == "Upload doc: Process for RAG":
       prepare_vectordb_instance = PrepareVectorDB(
@@ -24,7 +27,7 @@ class UploadFile:
         chunk_overlap=APPCFG.chunk_overlap,
         persist_vectordb=False
       )
-      prepare_vectordb_instance.prepare_and_save_vectordb()
+      uploaded_vectordb = prepare_vectordb_instance.prepare_and_save_vectordb()
       chatbot.append({
         "role": "assistant",
         "content": "Uploaded files are ready. Please ask your question."
@@ -47,4 +50,4 @@ class UploadFile:
         "content": "If you would like to upload a PDF, please select your desired action in 'rag_with' dropdown."
       })
 
-    return "", chatbot
+    return "", chatbot, uploaded_vectordb
