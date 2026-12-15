@@ -65,7 +65,7 @@ class Chatbot:
     response = APPCFG.openai_client.chat.completions.create(
       model=APPCFG.llm_engine,
       messages=[
-        {"role": "assistant", "content": system_role},
+        {"role": "system", "content": system_role},
         {"role": "user", "content": prompt}
       ],
       temperature=APPCFG.temperature
