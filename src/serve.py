@@ -30,14 +30,19 @@ class R2Storage:
   def upload_file(self, file_path: str, object_key: str) -> str:
     """Upload a file to R2 and return its object key"""
 
-    if Path(file_path).suffix.lower() != ".pdf":
-      raise ValueError("Only PDF files are supported.")
+    file_extension = Path(file_path).suffix.lower()
+    content_types = {
+      ".pdf": "application/pdf",
+      ".docx": "application/vnd.openxmlformats-officialdocument.wordprocessingml.document"
+    }
+    if file_extension not in content_types:
+      raise ValueError("Only PDF and Word documents are supported.")
 
     self.client.upload_file(
       Filename=file_path,
       Bucket=self.bucket_name,
       Key=object_key,
-      ExtraArgs={"ContentType": "application/pdf"}
+      ExtraArgs={"ContentType": content_types[file_extension]}
     )
 
     return object_key
@@ -76,7 +81,7 @@ class R2Storage:
 
     for obj in response.get("Contents", []):
       key = obj["Key"]
-      if key.lower().endswith(".pdf"):
+      if key.lower().endswith((".pdf", ".docx")):
         object_keys.append(key)
 
     return object_keys
