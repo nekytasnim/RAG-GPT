@@ -17,6 +17,7 @@ class Chatbot:
     chatbot: List[dict],
     message: str,
     data_type: str = "Preprocessed doc",
+    temperature: float = 0.0,
     response_mode: str = "Detailed",
     uploaded_vectordb: Optional[Chroma] = None,
     r2_storage: Optional[R2Storage] = None
@@ -68,7 +69,7 @@ class Chatbot:
         {"role": "system", "content": system_role},
         {"role": "user", "content": prompt}
       ],
-      temperature=APPCFG.temperature
+      temperature=temperature
     )
 
     chatbot.append({"role": "user", "content": message})
