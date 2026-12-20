@@ -12,8 +12,29 @@ APPCFG = LoadConfig()
 CONCISE_SYSTEM_ROLE = "You are a chatbot. Answer the user's question using only the retrieved content. Limit your response to 2-3 sentences containing only the key information. Do not include source citation."
 
 class Chatbot:
+  r2_storage = R2Storage(APPCFG.cloudflare_bucket_name)
+
   @staticmethod
   def respond(
+    chatbot: List[dict],
+    message: str,
+    data_type: str = "Preprocessed doc",
+    temperature: float = 0.0,
+    response_mode: str = "Detailed",
+    uploaded_vectordb: Optional[Chroma] = None
+  ):
+    return Chatbot._generate_response(
+      chatbot,
+      message,
+      data_type,
+      temperature,
+      response_mode,
+      uploaded_vectordb,
+      r2_storage = Chatbot.r2_storage
+    )
+  
+  @staticmethod
+  def _generate_response(
     chatbot: List[dict],
     message: str,
     data_type: str = "Preprocessed doc",
