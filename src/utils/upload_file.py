@@ -14,7 +14,7 @@ class UploadFile:
     chatbot: List[dict],
     rag_with_dropdown: str
   ) -> Tuple[str, List[dict], Optional[Chroma]]:
-    r2_storage = R2Storage()
+    r2_storage = R2Storage(bucket_name=APPCFG.cloudflare_bucket_name)
     r2_storage.upload_files(file_paths=files_dir, prefix="uploaded/")
 
     uploaded_vectordb = None
