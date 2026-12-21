@@ -13,7 +13,7 @@ CONCISE_SYSTEM_ROLE = "You are a chatbot. Answer the user's question using only 
 
 class Chatbot:
   r2_storage = R2Storage(APPCFG.cloudflare_bucket_name)
-
+  
   @staticmethod
   def respond(
     chatbot: List[dict],
@@ -22,26 +22,6 @@ class Chatbot:
     temperature: float = 0.0,
     response_mode: str = "Detailed",
     uploaded_vectordb: Optional[Chroma] = None
-  ):
-    return Chatbot._generate_response(
-      chatbot,
-      message,
-      data_type,
-      temperature,
-      response_mode,
-      uploaded_vectordb,
-      r2_storage = Chatbot.r2_storage
-    )
-  
-  @staticmethod
-  def _generate_response(
-    chatbot: List[dict],
-    message: str,
-    data_type: str = "Preprocessed doc",
-    temperature: float = 0.0,
-    response_mode: str = "Detailed",
-    uploaded_vectordb: Optional[Chroma] = None,
-    r2_storage: Optional[R2Storage] = None
 
   ) -> Tuple[str, List[dict], Optional[str]]:
     if data_type == "Preprocessed doc":
@@ -69,7 +49,7 @@ class Chatbot:
 
     question = "# User new question:\n" + message
     docs = vectordb.similarity_search(query=question, k=APPCFG.k)
-    retrieved_content = Chatbot.clean_references(docs, r2_storage)
+    retrieved_content = Chatbot.clean_references(docs, Chatbot.r2_storage)
 
     recent = chatbot[-(APPCFG.number_of_q_a_pairs * 2):]
     chat_history = "# Chat History:\n" + "".join(
