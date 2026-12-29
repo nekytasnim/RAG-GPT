@@ -52,7 +52,7 @@ class R2Storage:
 
     for file_path in file_paths:
       file_name = Path(file_path).name
-      object_key = f"{prefix}_{file_name}"
+      object_key = f"{prefix}{file_name}"
       uploaded_key = self.upload_file(file_path=file_path, object_key=object_key)
       uploaded_keys.append(uploaded_key)
 

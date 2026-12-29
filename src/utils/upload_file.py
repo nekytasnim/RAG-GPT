@@ -15,13 +15,15 @@ class UploadFile:
     rag_with_dropdown: str
   ) -> Tuple[str, List[dict], Optional[Chroma]]:
     r2_storage = R2Storage(bucket_name=APPCFG.cloudflare_bucket_name)
-    r2_storage.upload_files(file_paths=files_dir, prefix="uploaded/")
+    uploaded_keys = r2_storage.upload_files(file_paths=files_dir, prefix="uploaded/")
+
+    document_paths = dict(zip(files_dir, uploaded_keys))
 
     uploaded_vectordb = None
 
     if rag_with_dropdown == "Upload doc: Process for RAG":
       prepare_vectordb_instance = PrepareVectorDB(
-        document_paths=files_dir,
+        document_paths=document_paths,
         embedding_model=APPCFG.openai_embeddings,
         chunk_size=APPCFG.chunk_size,
         chunk_overlap=APPCFG.chunk_overlap,

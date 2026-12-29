@@ -94,7 +94,7 @@ class Chatbot:
 
       markdown_documents += (
         f"# Retrieved content {counter}:\n"
-        f"content\n\n"
+        f"content: {content}\n\n"
         f"Source: {source} | "
         f"Page number: {page} | "
       )

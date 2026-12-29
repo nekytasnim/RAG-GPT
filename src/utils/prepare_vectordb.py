@@ -9,10 +9,10 @@ class PrepareVectorDB:
   def __init__(
       self,
       document_paths: dict[str, str],
-      persist_directory: Optional[str],
       embedding_model: OpenAIEmbeddings,
       chunk_size: int,
       chunk_overlap: int,
+      persist_directory: Optional[str] = None,
       persist_vectordb: bool = True
   ) -> None:
     self.document_paths = document_paths

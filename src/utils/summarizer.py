@@ -71,7 +71,7 @@ class Summarizer:
     response = APPCFG.openai_client.chat.completions.create(
       model=gpt_model,
       messages=[
-        {"role": "assistant", "content": llm_system_role},
+        {"role": "system", "content": llm_system_role},
         {"role": "user", "content": prompt}
       ],
       temperature=temperature

@@ -16,7 +16,7 @@ class LoadConfig:
     self.llm_engine: str = app_config['llm_config']['engine']
     self.llm_system_role: str = app_config['llm_config']['llm_system_role']
     # str() required: Chroma DB backend concatenates thsi path internally
-    self.persist_directory: str = app_config['directory']['persist_directory']
+    self.persist_directory: str = str(here(app_config['directory']['persist_directory']))
 
     # Cloudflare R2 configs
     self.cloudflare_bucket_name = app_config['cloudflare']['bucket_name']
@@ -39,10 +39,10 @@ class LoadConfig:
 
     self.openai_embeddings = OpenAIEmbeddings(
       model=self.embedding_model_engine,
-      openai_api_key=os.getenv('OPENROUTER_API_KEY'),
-      openai_api_base='https://openrouter.ai/api/v1',
+      openai_api_key=os.getenv('GEMINI_API_KEY'),
+      openai_api_base='https://generativelanguage.googleapis.com/v1beta/openai/',
       check_embedding_ctx_length=False,
-      chunk_size=256
+      chunk_size=100
     )
 
     # Summarizer config
