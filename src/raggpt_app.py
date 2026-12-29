@@ -30,7 +30,7 @@ with gr.Blocks() as demo:
         [],
         elem_id="chatbot",
         height=500,
-        avatar_images=("./images/chatbot.png", "./images/user.png")
+        avatar_images=("images/chatbot", "images/user")
       )
 
   with gr.Row() as row_two:
