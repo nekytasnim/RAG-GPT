@@ -30,7 +30,7 @@ with gr.Blocks() as demo:
         [],
         elem_id="chatbot",
         height=500,
-        avatar_images=("images/chatbot", "images/user")
+        avatar_images=("images/user.png", "images/chatbot.png")
       )
 
   with gr.Row() as row_two:
@@ -90,4 +90,4 @@ with gr.Blocks() as demo:
   ).then(lambda: gr.update(interactive=True), None, [input_txt], queue=False)
 
 if __name__ == "__main__":
-  demo.launch()
+  demo.launch(allowed_paths=["images"])
