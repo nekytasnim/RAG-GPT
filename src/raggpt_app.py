@@ -37,7 +37,7 @@ with gr.Blocks() as demo:
     input_txt = gr.Textbox(
       lines=4,
       scale=8,
-      placeholder="Enter text and press enter, or upload PDF/doc files",
+      placeholder="Enter text and press enter, or upload PDF files",
       container=False
     )
 
@@ -51,8 +51,8 @@ with gr.Blocks() as demo:
       [reference_bar, sidebar_state]
     )
     upload_btn = gr.UploadButton(
-      "📁 Upload PDF or doc files",
-      file_types=[".pdf", ".doc"],
+      "📁 Upload PDF files",
+      file_types=[".pdf"],
       file_count="multiple"
     )
     temperature_bar = gr.Slider(minimum=0, maximum=1, value=0, step=0.1, label="Temperature", info="Choose between 0 and 1")
