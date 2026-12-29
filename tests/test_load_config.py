@@ -7,8 +7,8 @@ def cfg() -> None:
   from utils.load_config import LoadConfig
   return LoadConfig()
 
-def test_llm_engine_is_gpt_oss_120b(cfg) -> None:
-  assert cfg.llm_engine == "openai/gpt-oss-120b:free"
+def test_llm_engine_is_openrouter_free(cfg) -> None:
+  assert cfg.llm_engine == "openrouter/free"
 
 def test_openrouter_client_configured(cfg) -> None:
   assert isinstance(cfg.openai_client, OpenAI)
@@ -16,10 +16,13 @@ def test_openrouter_client_configured(cfg) -> None:
 
 def test_embedding_model_configured(cfg) -> None:
   assert isinstance(cfg.openai_embeddings, OpenAIEmbeddings)
-  assert cfg.openai_embeddings.model == cfg.embedding_model_engine
+  assert cfg.openai_embeddings.model == "gemini-embedding-001"
 
-def test_embedding_openrouter_endpoint(cfg) -> None:
-  assert str(cfg.openai_embeddings.openai_api_base).rstrip("/") == "https://openrouter.ai/api/v1"
+def test_embedding_gemini_endpoint(cfg) -> None:
+  assert (
+    str(cfg.openai_embeddings.openai_api_base).rstrip("/")
+    == "https://generativelanguage.googleapis.com/v1beta/openai"
+  )
 
 def test_retrieval_k_loaded(cfg) -> None:
   assert isinstance(cfg.k, int) and cfg.k > 0
