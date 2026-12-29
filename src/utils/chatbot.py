@@ -27,10 +27,12 @@ class Chatbot:
     if data_type == "Preprocessed doc":
       db_file = os.path.join(APPCFG.persist_directory, "chroma.sqlite3")
       if os.path.exists(db_file):
+        print("Initializing Chroma...")
         vectordb = Chroma(
           persist_directory=APPCFG.persist_directory,
           embedding_function=APPCFG.openai_embeddings
         )
+        print("Chroma initialized.")
       else:
         chatbot.append({
           "role": "assistant",
@@ -48,7 +50,10 @@ class Chatbot:
         return "", chatbot, None
 
     question = "# User new question:\n" + message
+    input("Press Enter to continue...")
     docs = vectordb.similarity_search(query=question, k=APPCFG.k)
+    print("Retrieval completed.")
+    input("Press Enter to exit...")
     retrieved_content = Chatbot.clean_references(docs, Chatbot.r2_storage)
 
     recent = chatbot[-(APPCFG.number_of_q_a_pairs * 2):]
