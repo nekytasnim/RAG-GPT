@@ -7,7 +7,7 @@ cloudflare:
   uploads_prefix: uploaded/
 
 embedding_model_config:
-  engine: "nvidia/nemotron-3-embed-1b:free"
+  engine: "gemini-embedding-001"
 
 llm_config:
   llm_system_role: "You are a chatbot. You'll receive a prompt that icludes chat history, retrieved content from the vectorDB based on the user's question, and the source. Your task is to respond to the user's new question using the information from the vetcorDB without relying on your own knowledge. You will receive a prompt with the following format:
@@ -21,7 +21,7 @@ llm_config:
 
     # User question: 
       New question"
-  engine: "openai/gpt-oss-120b:free"
+  engine: "openrouter/free"
   temperature: 0.0
 
 summarizer_config:
