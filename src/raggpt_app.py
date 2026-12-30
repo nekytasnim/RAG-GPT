@@ -4,9 +4,9 @@ This module uses Gradio to create an interactive web application for a chatbot w
 The application interface is organized into three rows:
 1. The first row contains a Chatbot component that simulates a conversation with a language model, along with a hidden reference bar initially. The reference bar can be toggled using a button. 
 
-2. The second row consists of a textbox for user input. Users can enter text or uplaod PDF/doc files.
+2. The second row consists of a textbox for user input. Users can enter text or uplaod PDF files.
 
-3. The thrid row includes button for submitting text, toggling the reference bar visibility, uploading PDF/doc files, adjustiong temperature for GPT responses, selecting the document type and clearing the input.
+3. The thrid row includes button for submitting text, toggling the reference bar visibility, uploading PDF files, adjustiong temperature for GPT responses, selecting the document type and clearing the input.
 
 The application processes user interactions:
 - Uploaded files trigger the processing of the files, updating the input and chatbot components.

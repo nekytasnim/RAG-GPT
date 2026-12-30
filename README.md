@@ -2,6 +2,10 @@
 
 A Gradio chatbot that answers questions about your PDF documents using retrieval-augmented generation (RAG). Documents are stored in Cloudflare R2, embedded with Google Gemini, indexed in Chroma, and answered by a model served through OpenRouter.
 
+**[Try the live demo](https://huggingface.co/spaces/nekytasnim/RAG-GPT)**
+
+![RAG-GPT answering a question with references](images/demo.png)
+
 ## Features
 
 - **Chat with preprocessed documents:** query a persistent Chroma index built from PDFs in R2.
